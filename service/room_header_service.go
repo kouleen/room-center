@@ -54,7 +54,7 @@ func QueryHeader(ctx context.Context, req *room.RoomHeaderRequest) (resp *room.R
 }
 
 func CreateHeader(ctx context.Context, req *room.RoomHeaderRequest) (resp bool, err error) {
-	segmentAlloc, err := alloc.NewSegmentAlloc(ctx, rpc.ROOM_RPC_SERVER)
+	segmentAlloc, err := alloc.NewSegmentAlloc(ctx, "room_header")
 	if err != nil {
 		return
 	}
@@ -170,7 +170,7 @@ func ReviewHeader(ctx context.Context, req *room.RoomHeaderRequest) (err error) 
 		return errors.New("no such flow no")
 	}
 	// 状态不是审批中
-	if *item.Status != 1 {
+	if *item.Status != modle.REVIEW {
 		return errors.New("incorrect status")
 	}
 	item.Status = req.Status
