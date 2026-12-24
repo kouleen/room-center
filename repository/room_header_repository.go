@@ -96,7 +96,7 @@ func CreateHeader(ctx context.Context, entity *modle.RoomHeader) error {
 }
 
 func UpdateHeader(ctx context.Context, entity *modle.RoomHeader) error {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Save(entity).Error
 }
 
 func BatchUpdateHeader(ctx context.Context, entityList []*modle.RoomHeader) (err error) {
