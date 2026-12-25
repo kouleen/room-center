@@ -34,6 +34,9 @@ func QueryHeaderPage(ctx context.Context, req *room.RoomHeaderRequest) (resp []*
 
 func getRoomHeaderQuery(ctx context.Context, req *room.RoomHeaderRequest) (query *gorm.DB) {
 	query = mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.RoomHeader{}).Where("is_delete = 0")
+	if len(req.GetIdList()) > 0 {
+		query = query.Where("id in (?)", req.GetIdList())
+	}
 	if req.RoomNumber != nil {
 		query = query.Where("room_number = ?", req.GetRoomNumber())
 	}
